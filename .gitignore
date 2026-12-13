@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# StockGuard local runtime files (paper mode)
+stockguard-state.json
+stockguard-audit.jsonl
+STOP
+
+
+
+
+
+
+
