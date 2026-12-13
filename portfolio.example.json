@@ -1,0 +1,29 @@
+{
+  "cash_usd": 1850.0,
+  "positions": [
+    {
+      "symbol": "AAPLx",
+      "shares": 40,
+      "price_usd": 232.1,
+      "cost_basis_usd": 210.0
+    },
+    {
+      "symbol": "MSFTx",
+      "shares": 12,
+      "price_usd": 428.0,
+      "cost_basis_usd": 415.0
+    },
+    {
+      "symbol": "NVDAx",
+      "shares": 55,
+      "price_usd": 141.8,
+      "cost_basis_usd": 168.0
+    },
+    {
+      "symbol": "TSLAx",
+      "shares": 18,
+      "price_usd": 342.5,
+      "cost_basis_usd": 228.0
+    }
+  ]
+}
