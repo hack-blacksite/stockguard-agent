@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="hack-blacksite.png" alt="HACK-BLACKSITE" width="140">
+  <img src="1000238219_5_v87i.jpg" alt="HACK-BLACKSITE" width="140">
 </p>
 
 # StockGuard Agent
@@ -154,7 +154,7 @@ stockguard-agent/
 ├── tests/
 │   ├── test_stockguard.py     # 12 rules-engine tests
 │   └── test_agent.py          # 13 autonomous-agent tests
-├── hack-blacksite.png
+├── 1000238219_5_v87i.jpg
 ├── LICENSE                    # MIT
 └── README.md
 ```
