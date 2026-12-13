@@ -44,12 +44,12 @@ class AgentConfig:
         for name in ("fee_pct", "slippage_pct", "max_trade_pct_of_portfolio",
                      "max_daily_loss_pct"):
             v = getattr(self, name)
-            if not math.isfinite(v) or v < 0:
+            if not math.isfinite(v) or not 0 <= v <= 100: 
                 raise ValueError(f"invalid {name}")
         if not 0 < self.take_profit_sell_fraction <= 1:
             raise ValueError("take_profit_sell_fraction must be in (0,1]")
-        if self.max_trades_per_tick < 1:
-            raise ValueError("max_trades_per_tick must be >= 1")
+        if self.max_trades_per_tick < 1 or self.min_trade_usd < 0 or self.stale_price_seconds <= 0:
+            raise ValueError("invalid trade limits or stale_price_seconds")
 
 
 @dataclass
@@ -284,7 +284,7 @@ class StockGuardAgent:
                     break
             if max_ticks is not None and len(events) >= max_ticks:
                 break
-            time.sleep(max(0.0, interval))
+            time.sleep(max(0.25, interval))
         return events
 
     # -- persistence / audit ---------------------------------------------
@@ -354,8 +354,8 @@ def main(argv=None):
     for e in events:
         for t in e["trades"]:
             print(f"tick {e['tick']} EXECUTED {t['action']} SELL "
-                  f"{t['shares']} {t['symbol']} @ ${t['price_usd']} "
-                  f"(paper, fee ${t['fee_usd']}) cash=${t['cash_after_usd']}")
+                  f"{t['shares']:.6g} {t['symbol']} @ ${t['price_usd']:.2f} "
+                  f"(paper, fee ${t['fee_usd']:.2f}) cash=${t['cash_after_usd']:.2f}")
         if e.get("halted"):
             print(f"tick {e['tick']} HALTED: {e.get('halt_reason')}")
     s = agent.broker.to_dict()
